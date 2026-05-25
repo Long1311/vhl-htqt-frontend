@@ -1,63 +1,42 @@
 <script setup lang="ts">
-import { RouterLink, RouterView } from 'vue-router'
+import { RouterView } from 'vue-router'
 </script>
 
 <template>
-  <header class="app-header">
-    <RouterLink class="brand" to="/">VHL Admin</RouterLink>
-    <nav>
-      <RouterLink to="/">Trang chủ</RouterLink>
-      <RouterLink to="/organizations/internal">Tổ chức VHL</RouterLink>
-      <RouterLink to="/organizations/external">Đối tác ngoài VHL</RouterLink>
-    </nav>
-  </header>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <button class="apps-button" type="button" aria-label="Ứng dụng">
+          <span v-for="item in 9" :key="item"></span>
+        </button>
+        <strong>VIỆN HÀN LÂM</strong>
+      </div>
 
-  <RouterView />
+      <div class="account">
+        <button class="bell" type="button" aria-label="Thông báo">⌁</button>
+        <span class="avatar">NA</span>
+        <div>
+          <strong>Nguyễn Văn A</strong>
+          <small>HC Ban HTQT</small>
+        </div>
+        <span>⌄</span>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" aria-label="Điều hướng chính">
+        <a class="side-link active" href="#" aria-label="Quản lý đoàn vào">♙</a>
+        <a class="side-link" href="#" aria-label="Trang chủ">⌂</a>
+        <a class="side-link" href="#" aria-label="Hồ sơ">▤</a>
+        <a class="side-link" href="#" aria-label="Nhân sự">♧</a>
+        <a class="side-link" href="#" aria-label="Lịch">□</a>
+        <a class="side-link" href="#" aria-label="Báo cáo">╙</a>
+        <a class="side-link bottom" href="#" aria-label="Thu gọn">‹</a>
+      </aside>
+
+      <main class="main-panel">
+        <RouterView />
+      </main>
+    </div>
+  </div>
 </template>
-
-<style scoped>
-.app-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem 0 1.5rem;
-}
-
-.brand {
-  color: var(--color-heading);
-  font-size: 1.2rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 0.5rem;
-}
-
-nav a {
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
-  color: var(--color-text);
-  padding: 0.45rem 0.75rem;
-}
-
-nav a.router-link-active {
-  border-color: #2563eb;
-  color: #1d4ed8;
-}
-
-@media (max-width: 720px) {
-  .app-header {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  nav {
-    justify-content: flex-start;
-  }
-}
-</style>
